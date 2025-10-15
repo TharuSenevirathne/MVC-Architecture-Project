@@ -1,0 +1,111 @@
+<!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 7.0.1-573496633c2b4074e32f433154b543003f7d2498  -->
+<jasperReport name="Payments" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ceba51bc-fedb-4f2e-bca8-30ed38ef2a3a">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="lihini_electrical"/>
+	<parameter name="p2_Date" class="java.lang.String"/>
+	<query language="SQL"><![CDATA[
+SELECT p.paymentID,
+       p.amount,
+       p.orderItemName,
+       p.date
+FROM Payment p
+WHERE p.paymentID = 'P004';
+]]></query>
+
+	<field name="pay_id" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="pay_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="pay_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="payment"/>
+	</field>
+	<field name="Aomunt" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="Aomunt"/>
+		<property name="com.jaspersoft.studio.field.label" value="Aomunt"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="payment"/>
+	</field>
+	<field name="order_item_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="order_item_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="order_item_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="payment"/>
+	</field>
+	<field name="pay_date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="pay_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="pay_date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="payment"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="104" splitType="Stretch">
+		<element kind="staticText" uuid="de470bbb-9493-45c4-8511-a0368c239660" x="0" y="0" width="550" height="70" fontSize="34.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Payment Report]]></text>
+		</element>
+	</title>
+	<pageHeader height="151" splitType="Stretch">
+		<element kind="staticText" uuid="62457895-42f8-4236-a54f-498560c98923" x="0" y="43" width="100" height="30" fontSize="15.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Amount : ]]></text>
+		</element>
+		<element kind="staticText" uuid="9f16409b-e24e-486a-9170-b982b27d1837" x="0" y="75" width="100" height="30" fontSize="15.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Order Item Name : ]]></text>
+		</element>
+		<element kind="textField" uuid="a144c01e-63a0-4f66-9fad-2e0bae0fa782" x="140" y="43" width="242" height="30" fontSize="15.0" vTextAlign="Middle">
+			<expression><![CDATA[$F{Aomunt}]]></expression>
+		</element>
+		<element kind="textField" uuid="1307d47c-4712-43a9-8609-4c01c869dd09" x="140" y="75" width="242" height="30" fontSize="15.0" vTextAlign="Middle">
+			<expression><![CDATA[$F{order_item_name}]]></expression>
+		</element>
+		<element kind="staticText" uuid="4d7147d1-2f50-4a4d-8524-aa105c11549b" x="0" y="11" width="100" height="30" fontSize="15.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Payment Id : ]]></text>
+		</element>
+		<element kind="textField" uuid="e058efe4-1cad-493e-98fb-20330db5b451" x="140" y="10" width="242" height="30" fontSize="15.0" vTextAlign="Middle">
+			<expression><![CDATA[$F{pay_id}]]></expression>
+		</element>
+		<element kind="textField" uuid="2081538e-58f9-42a9-a342-bdbe7f343707" x="420" y="11" width="130" height="30" fontSize="15.0" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$P{p2_Date}]]></expression>
+			<box>
+				<pen lineWidth="1.25"/>
+			</box>
+		</element>
+	</pageHeader>
+	<columnHeader height="161" splitType="Stretch">
+		<element kind="textField" uuid="47b0dca7-b08b-4b4c-914a-212b6433453e" x="0" y="32" width="180" height="30" fontSize="15.0" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$F{pay_id}]]></expression>
+			<box>
+				<pen lineWidth="1.25"/>
+			</box>
+		</element>
+		<element kind="textField" uuid="825d5da9-8efd-42dd-8255-6d01f4fdb98e" x="180" y="32" width="202" height="30" fontSize="15.0" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$F{Aomunt}]]></expression>
+			<box>
+				<pen lineWidth="1.25"/>
+			</box>
+		</element>
+		<element kind="textField" uuid="f28e46da-e240-4c78-8148-4fc48c4dfeac" x="382" y="32" width="172" height="30" fontSize="15.0" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$F{order_item_name}]]></expression>
+			<box>
+				<pen lineWidth="1.25"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="013a867a-79f6-43f9-9998-bcd62b9aa3ae" x="0" y="2" width="180" height="30" fontSize="15.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Payment Id : ]]></text>
+			<box>
+				<pen lineWidth="1.25"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="85bbc400-6d64-454f-91d8-05e03eb7636c" x="180" y="2" width="202" height="30" fontSize="15.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Amount : ]]></text>
+			<box>
+				<pen lineWidth="1.25"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="abfb2660-ac1d-4535-ab94-349b5d6ad669" x="382" y="1" width="172" height="30" fontSize="15.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Order Item Name : ]]></text>
+			<box>
+				<pen lineWidth="1.25"/>
+			</box>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch"/>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="54" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>
